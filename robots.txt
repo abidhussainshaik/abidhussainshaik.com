@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abidhussainshaik.com/sitemap.xml
