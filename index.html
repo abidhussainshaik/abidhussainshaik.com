@@ -223,6 +223,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 
 /* Why network */
+.net-handle{position:absolute;left:0;top:0;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;touch-action:none;cursor:grab;z-index:2;will-change:transform;-webkit-tap-highlight-color:transparent}
+.net-handle.dragging{cursor:grabbing}
+.net-hint{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(9,11,14,.85);border:1px solid var(--line);font-size:13px;white-space:nowrap;color:var(--text-2);pointer-events:none;transition:opacity .5s var(--ease)}
+.net-hint b{color:var(--sun);font-weight:500}
+.net.dragged .net-hint{opacity:0}
+@media (max-width:600px){.net-hint{top:calc(50% + 46px);font-size:12px}}
+@media (prefers-reduced-motion:reduce){.net-handle,.net-hint{display:none}}
 .net-stage{position:relative}
 .net-canvas:focus-visible{outline:2px solid var(--sun);outline-offset:-4px;border-radius:18px 18px 0 0}
 
@@ -459,7 +466,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <p class="dots-lead reveal">Nothing was wasted. Every detour gave me a skill I still use.</p>
 <div class="net reveal" id="net" data-skills="[{&quot;n&quot;: &quot;Finding the real problem&quot;, &quot;t&quot;: [&quot;Problem framing&quot;, &quot;Root-cause analysis&quot;, &quot;First-principles thinking&quot;]}, {&quot;n&quot;: &quot;Understanding people&quot;, &quot;t&quot;: [&quot;User research&quot;, &quot;Behavioural insights&quot;, &quot;Decision psychology&quot;]}, {&quot;n&quot;: &quot;Designing learning&quot;, &quot;t&quot;: [&quot;Curriculum design&quot;, &quot;Knowledge retention design&quot;, &quot;Training and facilitation&quot;]}, {&quot;n&quot;: &quot;Business design&quot;, &quot;t&quot;: [&quot;Business models&quot;, &quot;Pricing strategy&quot;, &quot;Ecosystem design&quot;]}, {&quot;n&quot;: &quot;Brand meaning&quot;, &quot;t&quot;: [&quot;Brand strategy&quot;, &quot;Naming and positioning&quot;, &quot;Storytelling&quot;]}, {&quot;n&quot;: &quot;Product thinking&quot;, &quot;t&quot;: [&quot;Product discovery&quot;, &quot;Prioritisation&quot;, &quot;Measuring outcomes&quot;]}]">
 
-<div class="net-stage"><canvas class="net-canvas" tabindex="0" role="img" aria-label="Skills map: Why at the centre, connected to six skills. Use the arrow keys to move between skills."></canvas></div>
+<div class="net-stage"><canvas class="net-canvas" tabindex="0" role="img" aria-label="Skills map: Why at the centre, connected to six skills. Use the arrow keys to move between skills."></canvas><div class="net-handle" aria-hidden="true"></div><p class="net-hint" aria-hidden="true">Drag <b>Why</b> to any skill</p></div>
 <div class="net-head"><div class="net-title"><span class="net-name">Finding the real problem</span></div><div class="net-sk"><span class="net-k">Skills</span><ul class="net-tags"><li>Problem framing</li><li>Root-cause analysis</li><li>First-principles thinking</li></ul></div></div>
 <p class="net-foot">Every skill I have leads back to one habit: asking <span>why</span> before doing anything.</p>
 <ul class="vh"><li>Finding the real problem: Problem framing, Root-cause analysis, First-principles thinking</li><li>Understanding people: User research, Behavioural insights, Decision psychology</li><li>Designing learning: Curriculum design, Knowledge retention design, Training and facilitation</li><li>Business design: Business models, Pricing strategy, Ecosystem design</li><li>Brand meaning: Brand strategy, Naming and positioning, Storytelling</li><li>Product thinking: Product discovery, Prioritisation, Measuring outcomes</li></ul>
@@ -534,7 +541,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,small=false,grid=[],nodes=[],hub={x:0,y:0,vx:0,vy:0},active=0,visible=false,raf=0,last=0,t0=performance.now(),paused=false,pausedAt=0;
   var OMEGA=2*Math.PI/1.2,LEAN=0.12,SPEED_D=330,SPEED_M=230,GAP=380,HOLD=900,SWAP=520;
-  var seq=null,glow=0;
+  var seq=null,glow=0,holdUntil=0,drag={on:false,ox:0,oy:0,hist:[]},handle=box.querySelector('.net-handle');
   var POS_D=[[.22,.2],[.78,.2],[.88,.5],[.78,.8],[.22,.8],[.12,.5]],POS_M=[[.27,.12],[.73,.12],[.8,.5],[.73,.88],[.27,.88],[.2,.5]];
   function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
   function size(){
@@ -556,13 +563,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
       var d=Math.hypot(n.x-hub.x,n.y-hub.y);seq.dur=Math.max(700,Math.min(1600,d/(small?SPEED_M:SPEED_D)*1000));seq.phase='fly';seq.t=now;
       if(lis[seq.k])lis[seq.k].classList.add('flow');}
     else if(seq.phase==='fly'&&now-seq.t>=seq.dur){glow=now;if(lis[seq.k]){lis[seq.k].classList.remove('flow');lis[seq.k].classList.add('done');}seq.phase='wait';seq.t=now+GAP;}
-    else if(seq.phase==='hold'&&now>=seq.t){setActive((active+1)%S.length,now);}
+    else if(seq.phase==='hold'&&now>=seq.t){if(drag.on||now<holdUntil){seq.t=now+250;return;}setActive((active+1)%S.length,now);}
   }
   function draw(now,dt){
     var tt=(now-t0)/1000,cX=W/2,cY=H/2,n=nodes[active];
     var tx=reduce?cX:cX+(n.x-cX)*LEAN+Math.sin(tt*.8)*2.5,ty=reduce?cY:cY+(n.y-cY)*LEAN+Math.cos(tt*.6)*2.5;
     if(reduce){hub.x=tx;hub.y=ty;}
-    else if(dt){var ax=OMEGA*OMEGA*(tx-hub.x)-2*OMEGA*hub.vx,ay=OMEGA*OMEGA*(ty-hub.y)-2*OMEGA*hub.vy;hub.vx+=ax*dt;hub.vy+=ay*dt;hub.x+=hub.vx*dt;hub.y+=hub.vy*dt;}
+    else if(dt&&!drag.on){var ax=OMEGA*OMEGA*(tx-hub.x)-2*OMEGA*hub.vx,ay=OMEGA*OMEGA*(ty-hub.y)-2*OMEGA*hub.vy;hub.vx+=ax*dt;hub.vy+=ay*dt;hub.x+=hub.vx*dt;hub.y+=hub.vy*dt;}
     var k=dt?1-Math.exp(-dt/0.25):1;nodes.forEach(function(o,i){o.l+=((i===active?1:0)-o.l)*(reduce?1:k);});
     cx.clearRect(0,0,W,H);cx.lineCap='round';var R=small?150:215;
     for(var i=0;i<grid.length;i++){var g=grid[i],dx=g.x-hub.x,dy=g.y-hub.y,d=Math.sqrt(dx*dx+dy*dy),near=Math.max(0,1-d/R),ne=near*near*(3-2*near);
@@ -580,14 +587,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     nodes.forEach(function(q){var l=q.l;
       if(l>0.02){cx.fillStyle='rgba(242,184,75,'+(0.16*l).toFixed(3)+')';cx.beginPath();cx.arc(q.x,q.y,7+6*l,0,6.283);cx.fill();}
       cx.fillStyle='rgba(242,184,75,'+(0.6+0.4*l).toFixed(3)+')';cx.beginPath();cx.arc(q.x,q.y,4+2*l,0,6.283);cx.fill();
-      var lines=wrap(q.s.n,small?120:260),up=q.y<H*.35,ly=up?q.y-18-(lines.length-1)*17:q.y+26;
-      var rr=Math.round(237+5*l),gg=Math.round(234-50*l),bb=Math.round(227-152*l);
-      cx.fillStyle='rgba('+rr+','+gg+','+bb+','+(0.68+0.32*l).toFixed(3)+')';
-      cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='rgba(9,11,14,.94)';lines.forEach(function(s,li){cx.strokeText(s,q.x,ly+li*17);cx.fillText(s,q.x,ly+li*17);});});
+});
     var ga=glow?Math.max(0,1-(now-glow)/650):0,gl=ga*ga,base=small?40:50;
     cx.fillStyle='rgba(242,184,75,'+(0.10+0.14*gl).toFixed(3)+')';cx.beginPath();cx.arc(hub.x,hub.y,base+(reduce?0:Math.sin(tt*1.2)*1.2)+10*gl,0,6.283);cx.fill();
     cx.fillStyle='#F2B84B';cx.beginPath();cx.arc(hub.x,hub.y,(small?27:32)+2*gl,0,6.283);cx.fill();
     cx.fillStyle='#0B0D11';cx.font=(small?'600 16px':'600 19px')+' "Bricolage Grotesque",sans-serif';cx.fillText('Why',hub.x,hub.y+1);
+    cx.font=(small?'500 13px':'500 15px')+' "Hanken Grotesk",sans-serif';
+    nodes.forEach(function(q){var l=q.l;
+      var lines=wrap(q.s.n,small?120:260),up=q.y<H*.35,ly=up?q.y-18-(lines.length-1)*17:q.y+26;
+      var rr=Math.round(237+5*l),gg=Math.round(234-50*l),bb=Math.round(227-152*l);
+      cx.fillStyle='rgba('+rr+','+gg+','+bb+','+(0.68+0.32*l).toFixed(3)+')';
+      cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='rgba(9,11,14,.94)';lines.forEach(function(s,li){cx.strokeText(s,q.x,ly+li*17);cx.fillText(s,q.x,ly+li*17);});});
+    if(handle)handle.style.transform='translate('+hub.x.toFixed(1)+'px,'+hub.y.toFixed(1)+'px)';
   }
   function loop(now){var dt=last?Math.min(0.05,(now-last)/1000):0;last=now;step(now);draw(now,dt);if(visible&&!reduce&&!paused)raf=requestAnimationFrame(loop);else last=0;}
   function setActive(i,now){active=i;box.classList.add('swap');
@@ -596,6 +607,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   function hit(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=-1,bd=70;nodes.forEach(function(o,i){var d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;best=i;}});return best;}
   cv.addEventListener('pointermove',function(e){cv.style.cursor=hit(e)>=0?'pointer':'default';});
   cv.addEventListener('click',function(e){var i=hit(e);if(i>=0)setActive(i);});
+  function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+  function rb(v,a,b){var o,c=0.55,L=90;if(v<a){o=a-v;return a-(o*c*L)/(L+c*o);}if(v>b){o=v-b;return b+(o*c*L)/(L+c*o);}return v;}
+  if(handle&&!reduce){
+    handle.addEventListener('pointerdown',function(e){e.preventDefault();handle.setPointerCapture(e.pointerId);var p=pos(e);drag.on=true;drag.ox=hub.x-p.x;drag.oy=hub.y-p.y;drag.hist=[{x:hub.x,y:hub.y,t:performance.now()}];hub.vx=hub.vy=0;handle.classList.add('dragging');box.classList.add('dragged');});
+    handle.addEventListener('pointermove',function(e){if(!drag.on)return;var p=pos(e),m=small?34:44,now=performance.now();
+      hub.x=rb(p.x+drag.ox,m,W-m);hub.y=rb(p.y+drag.oy,m,H-m);drag.hist.push({x:hub.x,y:hub.y,t:now});if(drag.hist.length>6)drag.hist.shift();
+      var cur=Math.hypot(nodes[active].x-hub.x,nodes[active].y-hub.y),best=active,bd=cur;
+      nodes.forEach(function(o,i){var d=Math.hypot(o.x-hub.x,o.y-hub.y);if(d<bd){bd=d;best=i;}});
+      if(best!==active&&bd<cur*0.82)setActive(best,now);});
+    function end(){if(!drag.on)return;drag.on=false;handle.classList.remove('dragging');var h=drag.hist,a=h[0],b=h[h.length-1],s=(b.t-a.t)/1000;
+      if(s>0.001&&performance.now()-b.t<90){hub.vx=Math.max(-2500,Math.min(2500,(b.x-a.x)/s));hub.vy=Math.max(-2500,Math.min(2500,(b.y-a.y)/s));}
+      holdUntil=performance.now()+3500;}
+    handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
+  }
   var pb=box.querySelector('.net-pause');
   if(pb)pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused?'true':'false');pb.setAttribute('aria-label',paused?'Play animation':'Pause animation');
     var now=performance.now();if(paused){pausedAt=now;cancelAnimationFrame(raf);}else{if(seq)seq.t+=now-pausedAt;t0+=now-pausedAt;last=0;if(visible)raf=requestAnimationFrame(loop);}});
