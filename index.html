@@ -224,14 +224,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 /* Why network */
 .net-stage{position:relative}
 .net-canvas:focus-visible{outline:2px solid var(--sun);outline-offset:-4px;border-radius:18px 18px 0 0}
-.net-pause{position:absolute;top:14px;right:14px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2);background:rgba(9,11,14,.7);color:var(--text-2);cursor:pointer;transition:color .2s,border-color .2s}
-.net-pause::before{content:"";position:absolute;inset:-4px}
-.net-pause:hover{color:var(--sun);border-color:var(--sun)}
-.net-pause svg{width:16px;height:16px;fill:currentColor}
-.net-pause .i-play,.net-pause[aria-pressed="true"] .i-pause{display:none}
-.net-pause[aria-pressed="true"] .i-play{display:block}
-@media (max-width:600px){.net-pause{right:auto;left:50%;margin-left:-20px;top:12px}}
-@media (prefers-reduced-motion:reduce){.net-pause{display:none}}
 
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .net{margin-top:clamp(40px,5vw,64px);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#090B0E}
@@ -315,7 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <main id="top">
 <header class="hero wrap">
-<h1 class="h1"><span class="soft">Every venture left me with one lesson.</span>Never stop building for the right problem<span class="dot">.</span></h1>
+<h1 class="h1"><span class="soft">Every venture left me with one lesson.</span> Never stop building for the right problem<span class="dot">.</span></h1>
 <ol class="stages">
 <li><b>Education</b><p>you find your purpose.</p><a href="#roots">Roots</a></li>
 <li><b>Career</b><p>your purpose meets reality.</p><a href="#trainer">Reality</a></li>
@@ -466,7 +458,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <p class="dots-lead reveal">Nothing was wasted. Every detour gave me a skill I still use.</p>
 <div class="net reveal" id="net" data-skills="[{&quot;n&quot;: &quot;Finding the real problem&quot;, &quot;t&quot;: [&quot;Problem framing&quot;, &quot;Root-cause analysis&quot;, &quot;First-principles thinking&quot;]}, {&quot;n&quot;: &quot;Understanding people&quot;, &quot;t&quot;: [&quot;User research&quot;, &quot;Behavioural insights&quot;, &quot;Decision psychology&quot;]}, {&quot;n&quot;: &quot;Designing learning&quot;, &quot;t&quot;: [&quot;Curriculum design&quot;, &quot;Knowledge retention design&quot;, &quot;Training and facilitation&quot;]}, {&quot;n&quot;: &quot;Business design&quot;, &quot;t&quot;: [&quot;Business models&quot;, &quot;Pricing strategy&quot;, &quot;Ecosystem design&quot;]}, {&quot;n&quot;: &quot;Brand meaning&quot;, &quot;t&quot;: [&quot;Brand strategy&quot;, &quot;Naming and positioning&quot;, &quot;Storytelling&quot;]}, {&quot;n&quot;: &quot;Product thinking&quot;, &quot;t&quot;: [&quot;Product discovery&quot;, &quot;Prioritisation&quot;, &quot;Measuring outcomes&quot;]}]">
 
-<div class="net-stage"><canvas class="net-canvas" tabindex="0" role="img" aria-label="Skills map: Why at the centre, connected to six skills. Use the arrow keys to move between skills."></canvas><button class="net-pause" type="button" aria-label="Pause animation" aria-pressed="false"><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1"/><rect x="11.8" y="4" width="3.2" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.2v11.6a.8.8 0 0 0 1.2.7l9.4-5.8a.8.8 0 0 0 0-1.4L7.2 3.5A.8.8 0 0 0 6 4.2z"/></svg></button></div>
+<div class="net-stage"><canvas class="net-canvas" tabindex="0" role="img" aria-label="Skills map: Why at the centre, connected to six skills. Use the arrow keys to move between skills."></canvas></div>
 <div class="net-head"><div class="net-title"><span class="net-name">Finding the real problem</span></div><div class="net-sk"><span class="net-k">Skills</span><ul class="net-tags"><li>Problem framing</li><li>Root-cause analysis</li><li>First-principles thinking</li></ul></div></div>
 <p class="net-foot">Every skill I have leads back to one habit: asking <span>why</span> before doing anything.</p>
 <ul class="vh"><li>Finding the real problem: Problem framing, Root-cause analysis, First-principles thinking</li><li>Understanding people: User research, Behavioural insights, Decision psychology</li><li>Designing learning: Curriculum design, Knowledge retention design, Training and facilitation</li><li>Business design: Business models, Pricing strategy, Ecosystem design</li><li>Brand meaning: Brand strategy, Naming and positioning, Storytelling</li><li>Product thinking: Product discovery, Prioritisation, Measuring outcomes</li></ul>
