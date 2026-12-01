@@ -177,6 +177,29 @@ details p{margin-top:16px;color:var(--text-2);max-width:60ch}
 .topic ul{list-style:none;margin-top:20px;display:grid;gap:16px}
 .topic li{position:relative;padding-left:18px;color:var(--text)}
 .topic li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;border-radius:1px;background:var(--sun)}
+.field{margin-top:clamp(40px,6vw,64px);padding-top:36px;border-top:1px solid var(--line)}
+.field h3{font:500 28px/1.1 var(--display);letter-spacing:-0.025em}
+.fline{margin-top:14px;font:400 clamp(21px,2.2vw,28px)/1.3 var(--display);letter-spacing:-0.02em;color:var(--sun);max-width:30ch}
+.lessons{list-style:none;margin-top:clamp(28px,4vw,40px)}
+.lessons li{border-top:1px solid var(--line)}
+.lessons li:last-child{border-bottom:1px solid var(--line)}
+.lessons details{margin:0}
+.lessons summary{display:grid;grid-template-columns:28px 1fr auto;align-items:baseline;gap:8px 20px;width:100%;padding:22px 0;border:0;border-radius:0;font:400 clamp(19px,1.9vw,24px)/1.35 var(--display);letter-spacing:-0.015em;color:var(--text)}
+.lessons summary::after{display:none}
+.lessons summary:hover{color:var(--text)}
+.lessons .n{font:500 14px var(--body);color:var(--sun);font-variant-numeric:tabular-nums}
+.lessons .why{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 14px;border:1px solid var(--line-2);border-radius:99px;font:500 14px var(--body);letter-spacing:0;color:var(--text-3);white-space:nowrap;transition:color .2s,border-color .2s}
+.lessons .why::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--ease)}
+.lessons summary:hover .why,.lessons details[open] .why{color:var(--sun);border-color:var(--sun)}
+.lessons details[open] .why::after{transform:rotate(225deg) translate(-2px,-2px)}
+.lessons details p{margin:-4px 0 0;padding:0 0 26px 48px;max-width:calc(62ch + 48px);color:var(--text-2);font-size:clamp(16px,1.4vw,18px);line-height:1.65}
+.lessons details[open] p{animation:why .5s var(--ease)}
+@keyframes why{from{opacity:0;transform:translateY(-6px)}}
+.fbet{margin-top:clamp(28px,4vw,40px);padding:24px 28px;border-radius:16px;background:var(--night-2);box-shadow:inset 0 0 0 1px var(--line)}
+.fbet b{display:block;font:500 14px var(--body);letter-spacing:.04em;color:var(--sun)}
+.fbet p{margin-top:10px;font:400 clamp(19px,1.8vw,23px)/1.4 var(--display);letter-spacing:-0.015em;max-width:44ch}
+@media (max-width:620px){.lessons summary{grid-template-columns:28px 1fr}.lessons .why{grid-column:2;justify-self:start;margin-top:6px}.lessons details p{padding-left:48px}.fbet{padding:20px}}
+@media (prefers-reduced-motion:reduce){.lessons details[open] p{animation:none}}
 .journal{margin-top:clamp(32px,4vw,48px);padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .journal p{color:var(--text-2)}
 .journal a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid var(--sun);border-radius:999px;color:var(--sun);font-weight:500;text-decoration:none;transition:background .2s,color .2s}
@@ -478,7 +501,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section id="learnt" class="wrap">
 <h2 class="reveal">What I’ve learnt<span class="dot">.</span></h2>
 <p class="lede reveal">A career is a series of bets. Win or lose, a bet becomes experience only when you stop to study it. And over time, experience becomes confidence.</p>
-<div class="topics"><section class="topic reveal"><h3>Education</h3><ul><li>People learn what they make, not what they’re told.</li><li>The person who pays is often not the person with the problem.</li><li>Families pay for a guaranteed job. Clarity is harder to sell.</li></ul></section><section class="topic reveal"><h3>Startups</h3><ul><li>An investor needs a real stake, not just money.</li><li>Employees are not a team.</li><li>If a model needs several people to show up, get all of them before you build.</li></ul></section><section class="topic reveal"><h3>Branding</h3><ul><li>The problem is rarely the logo. It’s the pieces meaning different things.</li><li>Find what’s already true before you shape anything.</li><li>Values count only when they’re lived, not launched.</li></ul></section><section class="topic reveal"><h3>Product</h3><ul><li>Product mindset is a way of thinking, not a job title.</li><li>Measure outcomes, not outputs.</li><li>When building is easy, the question before building decides whether the work matters.</li></ul></section></div>
+<div class="field reveal"><h3>Education</h3><p class="fline">Everyone counts outputs. No one owns the outcome.</p><ol class="lessons"><li><details><summary><span class="n">01</span><span class="st">Families buy education like gold or land.</span><span class="why">Why</span></summary><p>For many families, fees are the biggest thing they will ever pay for. I’ve sat with parents who saved for years for one admission. At the end they want something they can hold: marks, a certificate, a job offer. Whether their child knows what they want never shows up on paper, so it rarely makes the list.</p></details></li><li><details><summary><span class="n">02</span><span class="st">Institutions sell proof.</span><span class="why">Why</span></summary><p>Parents ask for proof, so proof is what gets made: toppers, ranks and placement numbers on a banner. A student who learnt to think for themselves is the real result, but you can’t put that on a poster. So it quietly gets less attention than it deserves.</p></details></li><li><details><summary><span class="n">03</span><span class="st">Fear, ambition, FOMO and hope make most decisions.</span><span class="why">Why</span></summary><p>Most choices I’ve watched were made under pressure: on results day, after a relative’s question, or because a friend joined a course. Shortcuts sell because they calm that feeling fast. The feeling passes in a week, but the choice stays for years.</p></details></li><li><details><summary><span class="n">04</span><span class="st">No one shares the risk, because trust has run out.</span><span class="why">Why</span></summary><p>Every new idea I took to the field got the same response: people liked it, and no one wanted to go first. Parents waited for proof, colleges waited for demand, and companies waited for ready graduates. Each had been promised too much before. So everyone waits, and the student pays for the waiting.</p></details></li><li><details><summary><span class="n">05</span><span class="st">The government builds what it can count.</span><span class="why">Why</span></summary><p>Buildings, enrolment and pass rates fit in a report. Whether a student found their direction doesn’t. Money follows what can be measured, so the outcome that matters most sits on no one’s desk.</p></details></li></ol><div class="fbet"><b>My bet · 2026</b><p>The next leap in rural education won’t come from more scale. It will come from learning that fits the person, and room to think before choosing.</p></div></div>
 <div class="journal reveal"><p>Most of these lessons cost me a venture. The notes behind them are free.</p><a href="https://substack.com/@abidhussainshaik" target="_blank" rel="noopener"><svg class="ss" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>Read them on Substack<svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg><span class="vh"> (opens in a new tab)</span></a></div>
 </section>
 
